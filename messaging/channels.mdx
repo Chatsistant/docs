@@ -1,0 +1,70 @@
+---
+title: "Connecting Channels via Go Live"
+description: "Step-by-step instructions for authorizing Facebook Messenger, Instagram Business, WhatsApp Business, and Slack in Chatsistant."
+---
+
+All native messaging integrations are configured inside your Chatsistant dashboard (`https://app.chatsistant.com`) under **Chatbot → Go Live**.
+
+<Note>
+Native messaging integrations require an eligible Chatsistant plan and valid business permissions on the connected platform. Always test new channel connections with an authorized business test account before enabling customer-facing traffic.
+</Note>
+
+## Facebook Messenger
+
+### Prerequisites
+- Admin access to the **Facebook Page** you want to connect.
+- Your chatbot trained and tested in Chatsistant Preview.
+
+### Setup Steps
+1. Open your chatbot in `https://app.chatsistant.com` and click **Go Live → Messenger**.
+2. Click **Login with Facebook** and sign into the Facebook account that manages your business Page.
+3. In the Meta authorization modal, select the specific **Facebook Page** you want to authorize and approve the requested messaging permissions.
+4. Back in Chatsistant, select your Page from the **Confirm Facebook Page** dropdown and click **Connect**.
+5. Refresh the page to verify that the status continues displaying **Connected Facebook Page**.
+
+---
+
+## Instagram Business
+
+### Prerequisites
+- An **Instagram Professional (Business or Creator)** account linked to a Facebook Page you administer.
+- In the Instagram app or web settings, enable **Settings → Messages and story replies → Message controls → Allow access to messages**.
+
+### Setup Steps
+1. Open your chatbot in `https://app.chatsistant.com` and click **Go Live → Instagram**.
+2. Click **Login with Facebook** and select the linked Instagram Business account and Facebook Page.
+3. Confirm the connected Instagram Business account appears in Chatsistant and refresh the page to confirm persistence.
+4. Test direct messaging from an authorized business account and confirm Inbox logging before opening customer traffic.
+
+<Tip>
+**Avoid duplicate replies:** If you run an external **[Make](/mcp/make)** or **[Zapier](/mcp/zapier)** automation for Instagram direct messages, pause or scope it before enabling native Instagram DMs. Public comment-to-DM marketing campaigns can continue running separately in Make when they do not overlap with ordinary DM replies.
+</Tip>
+
+---
+
+## WhatsApp Business
+
+### Prerequisites
+- A verified **Meta Business Account** and a **WhatsApp Business Cloud API** phone number.
+- Connecting a production phone number to the WhatsApp Cloud API follows Meta's registration and exclusivity rules. Review Meta's onboarding and messaging pricing documentation before migrating an active personal or WhatsApp Business App number.
+
+### Setup Steps
+1. Open your chatbot in `https://app.chatsistant.com` and click **Go Live → WhatsApp**.
+2. Complete the Meta WhatsApp Business authorization flow and select the intended WhatsApp Business Account and phone number.
+3. Confirm the connected number in Chatsistant and test with an authorized test recipient before opening customer traffic.
+
+---
+
+## Slack
+
+### Prerequisites
+- Permission to install apps in your target **Slack workspace**.
+
+### Setup Steps
+1. Open your chatbot in `https://app.chatsistant.com` and click **Go Live → Slack**.
+2. Click **Add to Slack**, select the target workspace, and approve the requested bot permissions.
+3. Confirm the connected workspace in Chatsistant and invite the bot to a private test channel to verify responses before rolling out to team channels.
+
+<Note>
+For event-driven Slack alerts, lead notifications, or multi-app team workflows, you can also connect Chatsistant to Slack through **[Make](/mcp/make)** or **[Zapier](/mcp/zapier)**.
+</Note>
