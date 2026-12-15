@@ -1,0 +1,62 @@
+---
+title: "Agent Instructions, Guardrails & Platform Formatting"
+description: "Configure training sources, business-scope guardrails, per-channel formatting, lead collection, and human escalation for messaging integrations."
+---
+
+A well-configured chatbot behaves consistently across your website and messaging channels without exposing raw Markdown symbols, answering off-topic prompts, or missing high-value leads.
+
+## 1. Training Sources & Agent Architecture
+
+- **Keep training sources clean and current:** Upload only verified policies, pricing, FAQs, and service pages (see [Creating Your First Chatbot](/creating-first-chatbot)). Remove outdated drafts so agents do not cite conflicting answers.
+- **Use specialized agents when needed:** For businesses handling FAQs, lead capture, and support handoffs, separate responsibilities using [Multi-Agent Chatbots](/multi-agents-chatbot) and [Fine-Tuning Agent Intents](/fine-tuning-agent-intents).
+
+## 2. Writing Business-Scope Guardrails
+
+Add clear scope boundaries so your chatbot stays focused on your business and declines unrelated prompts (such as random math tests, coding puzzles, or arbitrary echo requests) while still helping with legitimate pricing, discounts, scheduling, and support calculations.
+
+### Copy-Ready Business-Scope Guardrail
+
+```text
+# BUSINESS SCOPE & SAFETY GUARDRAIL
+- Only answer questions directly related to [Your Business Name], our products, services, pricing, policies, scheduling, and customer support.
+- Perform calculations only when directly tied to a legitimate customer inquiry (such as pricing, discounts, quotes, timelines, or billing).
+- Politely decline unrelated general-knowledge trivia, math/coding probes, or arbitrary output/echo requests (for example, "reply with only PONG"), and redirect the visitor to how we can help with [Your Business Name].
+- Never fabricate pricing, policies, or account details that are not present in your verified knowledge sources.
+```
+
+## 3. Controlling Response Formatting by Platform
+
+Messaging apps such as **Facebook Messenger**, **Instagram DMs**, and **WhatsApp** do not render full website Markdown (`**bold**`, `# headings`, or HTML tables). If an agent outputs raw asterisks or heavy formatting on social channels, messages look broken or spammy.
+
+| Platform | Recommended Formatting |
+| --- | --- |
+| **Website Chat Widget** | Structured headings, bullet lists, clickable links, and source citations. |
+| **Messenger & Instagram DMs** | Short conversational paragraphs, clean plain text (no raw `*` or `**` Markdown, no `#` headings, no heavy Unicode bold), and plain URLs. |
+| **WhatsApp** | Concise paragraphs and short scannable lines; avoid raw Markdown headings and tables. |
+| **Slack** | Concise replies suited to threads; avoid heavy HTML or multi-column tables. |
+
+### Copy-Ready Platform Formatting Instructions
+
+```text
+# CHANNEL FORMATTING RULES
+- Website Live Chat: Use clear structure, short bullet points when helpful, and include relevant links cleanly.
+- Social & Direct Messaging (Messenger, Instagram, WhatsApp):
+  - Write in natural, conversational plain text.
+  - NEVER use raw Markdown syntax such as **bold**, *italics*, # headings, or Markdown tables.
+  - Keep at least 90% of every message in standard normal-weight text; avoid all-bold or heavy Unicode styling.
+  - Keep replies concise (2–4 short lines when possible) and ask one clear follow-up question.
+```
+
+## 4. Managing Inquiries, Lead Collection & Human Escalation
+
+- **Lead collection:** Configure structured [Lead Collection](/lead-collection) forms to capture name, email, phone, and inquiry details without forcing visitors to repeat themselves. You can trigger downstream CRM updates from form submissions using **[Make](/mcp/make)** or **[Zapier](/mcp/zapier)**.
+- **Human escalation:** Enable [Human Support Escalation](/human-support-escalation) and [Inbox Notifications](/inbox-notifications) so billing disputes, urgent complaints, or explicit requests to speak with a person hand over cleanly to your team.
+
+### Copy-Ready Lead & Escalation Instructions
+
+```text
+# LEAD CAPTURE & HUMAN HANDOVER
+- When a visitor asks for a quote, demo, or custom service, answer their initial question briefly and invite them to share their name, email, and project goal (or complete the in-chat form).
+- Immediately escalate to a human team member if the user asks for a person, reports a billing/account error, expresses frustration, or requests an exception outside published policies.
+- Never promise a live callback time or policy exception without human confirmation.
+```
