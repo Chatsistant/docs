@@ -1,0 +1,61 @@
+---
+title: "Chatsistant on Make"
+description: "Connect Chatsistant to other apps using Make scenarios, Make AI Agents, and the Make MCP Server."
+---
+
+The [official Chatsistant integration on Make](https://www.make.com/integrations/chatsistant) connects your chatbot to other applications through visual scenarios. See also the [Make integration reference for Chatsistant](https://apps.make.com/chatsistant). Existing Make scenarios and connections do not need to be migrated.
+
+## Available modules (verified)
+
+All three modules in the published Chatsistant Make application have been verified in isolated scenario testing:
+
+| Type | Module | Key | Purpose |
+| --- | --- | --- | --- |
+| Instant Trigger | Watch New Submitted Forms | `WatchNewSubmittedForms` | Triggers immediately when a visitor submits a form inside a chat session. |
+| Action | Send a Message | `Message` | Sends a query to a chatbot (`Chatbot UUID`, `Query`, optional `Session UUID`) and returns its answer. |
+| Universal Action | Make an API Call | `ChatsistantCallAPI` | Sends an authorized `GET`, `POST`, `PUT`, `PATCH`, or `DELETE` request to a relative path under `https://app.chatsistant.com/api`. |
+
+<Note>
+**Pending timeout update (`Send a Message`):** An update increasing the HTTP request timeout on **Send a Message** to **2 minutes (`120000 ms`)** to better accommodate longer AI responses has been submitted and is currently under Make Marketplace review. Existing scenarios continue running without interruption while the update is pending approval.
+</Note>
+
+## Connecting Chatsistant in Make
+
+1. Create a dedicated API key in your Chatsistant dashboard (`https://app.chatsistant.com`) and copy your target **Chatbot UUID**.
+2. In Make, add any Chatsistant module to a scenario and click **Create a connection**.
+3. Enter your Chatsistant API key in Make's secure connection dialog and save. Make automatically injects the authorization header for all three modules, including **Make an API Call**.
+
+## Building Make scenarios
+
+1. **Instant form trigger (`Watch New Submitted Forms`):** Add the module as your scenario trigger, select your Chatsistant connection, and bind the target **Chatbot UUID** to register its webhook.
+2. **Chatbot replies (`Send a Message`):** Select your connection and map:
+   - **Chatbot UUID** *(required)*: The target chatbot identifier.
+   - **Query** *(required)*: The message or question to send.
+   - **Session UUID** *(optional)*: Reuse an existing session UUID to continue a conversation thread.
+3. **Custom endpoints (`Make an API Call`):** Enter a path relative to `https://app.chatsistant.com/api` (for example, `/v1/chatbot/...`), choose the HTTP method, and provide optional query parameters, headers, or JSON body.
+4. Test with synthetic data, review downstream modules, and activate the scenario only when satisfied.
+
+### Practical automation examples
+
+- **Instant lead capture and CRM routing:** Trigger on **Watch New Submitted Forms**, map approved lead fields to your CRM or spreadsheet, and post an internal team notification.
+- **Knowledge-base support drafts:** Trigger on an inbound support email or ticket, call **Send a Message** with your support chatbot UUID, and save the generated response as a draft for human review.
+- **Custom API workflows:** Use **Make an API Call** to combine authorized Chatsistant API endpoints with downstream billing, scheduling, or reporting tools without exposing raw credentials in generic HTTP modules.
+
+## Make AI Agents and Make MCP Server (available on Make)
+
+Make offers two platform-level agentic capabilities that can call on-demand Make scenarios containing Chatsistant modules. These Make platform features are available according to Make's documentation, but **end-to-end Chatsistant-specific agentic runs have not yet been formally verified**; test with synthetic data before enabling production use:
+
+- **Make AI Agents:** Inside Make, you can configure [Make AI Agents](https://help.make.com/make-ai-agents) to invoke on-demand Make scenarios containing Chatsistant modules (such as **Send a Message** or **Make an API Call**) as tools.
+- **Make MCP Server:** The [Make MCP Server](https://developers.make.com/mcp-server) lets compatible external AI clients (such as ChatGPT, Claude, or Cursor) connect to your Make account and execute authorized on-demand scenarios. Use **MCP Toolboxes** and scoped permissions in Make to expose only the specific scenarios your AI client needs.
+
+<Note>
+Make AI Agents, Make MCP Server scopes, plan eligibility, and credit/operation usage depend on your Make account tier and may change. Review [Make's official MCP Server documentation](https://developers.make.com/mcp-server) and [Make AI Agents documentation](https://help.make.com/make-ai-agents) before enabling workflows.
+</Note>
+
+## Security and operation
+
+- Use a dedicated Chatsistant API key for Make and enter it only in Make's connection interface—never inside prompts, scenario notes, or unauthenticated HTTP headers.
+- Rotate or revoke unused or exposed API keys promptly, and verify dependent scenarios before retiring an active connection.
+- Limit **Make MCP Server** tokens or OAuth scopes and **MCP Toolboxes** to the minimum scenarios required for the task.
+- Test with synthetic data and keep human review gates in place before outbound customer messages or sensitive account changes.
+- Chatsistant's native MCP integrations (ChatGPT and Claude) and the **Make MCP Server** are separate connection paths. Existing native MCP setup instructions remain unchanged.
