@@ -1,0 +1,40 @@
+---
+title: "Messaging & Social Integrations Overview"
+description: "Connect Chatsistant chatbots natively through Go Live (Facebook Messenger, Instagram, WhatsApp, Slack) and understand when to use Make, Zapier, or MCP."
+---
+
+Chatsistant's **Go Live** hub lets you deploy a trained chatbot across your website and native messaging platforms while managing conversations from one unified **Inbox**.
+
+## Native Go Live Channels vs. External Integrations
+
+Choose the right connection method for your workflow:
+
+| Method | Best For | Examples |
+| --- | --- | --- |
+| **Native Go Live Integrations** | Direct, real-time customer conversations managed inside Chatsistant **Inbox** with native human takeover. | Website Chat, Facebook Messenger, Instagram Business DMs, WhatsApp Business, Slack |
+| **Automation Platforms ([Make](/mcp/make) & [Zapier](/mcp/zapier))** | Conditional marketing campaigns, public comment CTA automations, CRM/spreadsheet syncing, email drafts, and custom multi-app workflows. | Routing form leads to a CRM or Slack, replying to Instagram public comments, scheduling workflows |
+| **AI Assistant MCP ([ChatGPT](/mcp/overview) & [Claude](/mcp/claude))** | Managing chatbots, reviewing conversations, or querying your knowledge base directly inside an AI assistant. | Conversational chatbot management and internal knowledge lookups |
+
+<Tip>
+**Recommended pattern:** Use **native Go Live integrations** for ordinary 1-to-1 customer support and inquiry conversations, and pair them with **[Make](/mcp/make)** or **[Zapier](/mcp/zapier)** for downstream CRM updates, alerts, or specialized marketing automations.
+</Tip>
+
+## Supported Messaging & Social Channels
+
+Channel availability depends on your Chatsistant plan and the connected platform's account permissions, business verification, and app access policies. Always test with an authorized business test account before enabling customer-facing traffic.
+
+| Channel | Setup Path | Primary Use Case |
+| --- | --- | --- |
+| **Website Chat Widget** | Go Live → Embed | Rich Markdown answers, citations, in-chat lead forms, and live human handover on your site. |
+| **Facebook Messenger** | Go Live → Messenger | Direct customer replies on your Facebook Business Page logged in Chatsistant Inbox. |
+| **Instagram Business** | Go Live → Instagram | Direct message support for linked Instagram Professional accounts. |
+| **WhatsApp Business** | Go Live → WhatsApp | Cloud API customer messaging on an authorized WhatsApp Business phone number. |
+| **Slack** | Go Live → Slack | Internal team knowledge-base Q&A and workspace support inside Slack channels. |
+
+## End-to-End Customer Workflow
+
+1. **Train your chatbot:** Add verified website, document, or Q&A [training sources](/creating-first-chatbot) and configure [agents and intents](/multi-agents-chatbot).
+2. **Add guardrails and formatting rules:** Scope replies to your business and keep social/messaging formatting clean (see [Agent Setup & Formatting](/messaging/agent-setup)).
+3. **Connect your channel in Go Live:** Authorize your Facebook Page, Instagram Business account, WhatsApp Business account, or Slack workspace (see [Connecting Channels](/messaging/channels)).
+4. **Configure lead capture and escalation:** Enable [in-chat lead collection](/lead-collection), [human support escalation](/human-support-escalation), and [Inbox notifications](/inbox-notifications).
+5. **Test safely before launching:** Send controlled test messages, confirm Inbox attribution, and verify zero duplicate replies from external automations (see [Testing & Troubleshooting](/messaging/troubleshooting)).
