@@ -85,7 +85,8 @@
             "pages": [
               "mcp/overview",
               "mcp/permissions",
-              "mcp/zapier"
+              "mcp/zapier",
+              "mcp/make"
             ]
           },
           "mcp/claude"
