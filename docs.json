@@ -84,7 +84,8 @@
             "group": "AI Integrations & MCP",
             "pages": [
               "mcp/overview",
-              "mcp/permissions"
+              "mcp/permissions",
+              "mcp/zapier"
             ]
           },
           "mcp/claude"
