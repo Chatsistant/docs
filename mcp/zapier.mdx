@@ -1,0 +1,54 @@
+---
+title: "Chatsistant on Zapier"
+description: "Connect Chatsistant to other apps using Classic Zaps, Zapier MCP, and AI-built workflows."
+---
+
+The [official Chatsistant integration on Zapier](https://zapier.com/apps/chatsistant-ai-framework-ca21937/integrations) connects your chatbot to other applications. Existing Classic Zaps do not need to be migrated.
+
+## Available events
+
+| Type | Name | Purpose |
+| --- | --- | --- |
+| Trigger | Form Submission | Starts a workflow when a visitor submits a form in a chat. |
+| Action | Send Message | Sends a query to a chatbot and returns its answer. |
+
+## Classic Zaps
+
+1. Open the [Chatsistant integration](https://zapier.com/apps/chatsistant-ai-framework-ca21937/integrations) in Zapier.
+2. Choose Form Submission as a trigger or Send Message as an action.
+3. Connect your Chatsistant account using an API key through Zapier's connection interface.
+4. Select the appropriate chatbot and map the fields displayed in your editor. Send Message accepts a chatbot UUID, a query, and an optional session UUID for continuing an existing conversation.
+5. Test with synthetic data, review downstream actions, and publish only when satisfied.
+
+## Zapier MCP
+
+Zapier MCP lets a compatible AI client call authorized tools. Chatsistant's Send Message action is available in the Zapier MCP tool picker. Form Submission is a workflow trigger, not a directly callable Chatsistant MCP action.
+
+1. Open [Zapier MCP](https://mcp.zapier.com).
+2. Connect a compatible AI client, such as ChatGPT, Claude, or Cursor, using Zapier's current setup instructions.
+3. Enable Chatsistant's Send Message action and only the other tools needed for your task.
+4. Select the intended chatbot and request a test answer using synthetic data. Confirm the response before using it with customers.
+
+<Note>
+Zapier MCP availability, task allowances, and billing depend on your account and may change. Consult [Zapier's current task usage documentation](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier) before enabling workflows.
+</Note>
+
+## AI-built workflows and Next Gen Zaps
+
+[Next Gen Zaps](https://zapier.com/workflows) let compatible AI clients help build workflows that run on Zapier. Where available in your account, enable the workflow-building capability and ask your assistant to create a draft. Check that the desired Chatsistant trigger or action is supported in the generated workflow, then test it before enabling it. Use a Classic Zap if the required event is unavailable.
+
+Example instructions to give your AI:
+
+- **Lead routing:** Draft a workflow triggered by a Chatsistant form submission. Map only approved lead fields to my CRM and prepare an internal notification. Use synthetic data and ask me before enabling.
+- **Support drafts:** When a customer email arrives, use Chatsistant Send Message to prepare an answer and save it as an email draft. Never send automatically.
+- **Weekly digest:** If approved Chatsistant form submissions are already being collected in a designated spreadsheet, draft a weekly summary of those records. Do not email the report until I approve the workflow and recipients.
+
+These are suggested workflow designs, not preconfigured templates or guarantees of end-to-end compatibility.
+
+## Security and operation
+
+- Use a dedicated, appropriately restricted API key when supported. Enter credentials in Zapier's secure connection interface, not an AI conversation or prompt.
+- Limit enabled tools and connected resources to what your workflow needs.
+- Use synthetic data for testing and require review before external sends or sensitive changes.
+- Review execution history and account usage; do not rely on automatic repair for sensitive workflows.
+- Chatsistant's native MCP integrations and Zapier MCP are separate connection methods. Existing native MCP setup instructions remain unchanged.
