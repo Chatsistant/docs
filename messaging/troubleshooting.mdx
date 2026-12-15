@@ -1,0 +1,37 @@
+---
+title: "Testing, Troubleshooting & Reconnecting Integrations"
+description: "Verify messaging integrations safely, prevent duplicate replies, and resolve common authorization or formatting issues."
+---
+
+## Safe Pre-Launch Testing Checklist
+
+1. **Test in Preview first:** Verify your business-scope guardrails, lead capture prompts, and formatting rules inside Chatsistant Preview using synthetic test questions.
+2. **Verify connection persistence:** After connecting a channel in **Go Live**, reload the browser tab and confirm the connected Page, account, or workspace still shows as connected.
+3. **Send one controlled test message:** Message your connected business account from an authorized test account before opening customer-facing traffic.
+4. **Check Chatsistant Inbox:** Confirm the inbound message and AI reply appear in **Inbox** under the expected conversation thread.
+5. **Verify human takeover:** Confirm that taking over the conversation in **Inbox** pauses automated replies so a human team member can respond cleanly.
+
+## Preventing Duplicate Replies
+
+Duplicate responses typically occur when **both** a native Go Live integration and an external **[Make](/mcp/make)** or **[Zapier](/mcp/zapier)** scenario reply to the same inbound message event.
+
+- **Recommended setup:** Use native Go Live for direct customer conversations, and restrict Make/Zapier scenarios to non-overlapping triggers (such as public comment CTAs, form submissions, or internal notifications).
+- Before testing a native channel, check active Make scenarios and Zapier Zaps for overlapping direct-message triggers and pause only the conflicting scenario during testing.
+
+## Common Issues & Fixes
+
+| Symptom | Likely Cause | Recommended Fix |
+| --- | --- | --- |
+| **Connection disappears after page refresh** | Incomplete OAuth permission grant or expired browser session. | Sign out and back in to Chatsistant, re-run **Go Live** authorization, and grant all required Page/messaging permissions without deselecting business assets. |
+| **Inbound message does not trigger an AI reply** | Missing messaging access toggle, platform permission restriction, or unsubscribed Page/account. | On Instagram, verify **Allow access to messages** is ON. Confirm the Page/account is connected in **Go Live** and verify that your account meets the platform's messaging permission requirements. |
+| **Raw `**` asterisks or heavy bold text in social replies** | Agent instructions allow Website Markdown on social channels, or prior formatted thread history is influencing the model. | Apply the plain-text social rules in [Agent Setup & Formatting](/messaging/agent-setup) and test in a fresh conversation thread. |
+| **Off-topic answers or unexpected usage** | Missing business-scope guardrails or an exposed API key in an external integration. | Add the business-scope guardrail from [Agent Setup & Formatting](/messaging/agent-setup), audit active API keys, and rotate any unused or exposed keys. |
+
+## Safely Reconnecting an Integration
+
+If a channel stops syncing after a password change, permission update, or token expiration:
+
+1. Note any active external automations (Make/Zapier) connected to the same chatbot so you do not disturb working workflows.
+2. In Chatsistant **Go Live**, disconnect the affected channel only when a clean reauthorization is required.
+3. Re-authorize using the exact business admin account and select only the intended Page, Instagram Business account, WhatsApp Business account, or Slack workspace.
+4. Refresh the page to confirm persistence and run a single controlled test message.
