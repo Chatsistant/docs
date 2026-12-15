@@ -81,6 +81,15 @@
             ]
           },
           {
+            "group": "Messaging & Social Integrations",
+            "pages": [
+              "messaging/overview",
+              "messaging/channels",
+              "messaging/agent-setup",
+              "messaging/troubleshooting"
+            ]
+          },
+          {
             "group": "AI Integrations & MCP",
             "pages": [
               "mcp/overview",
